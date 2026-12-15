@@ -148,7 +148,7 @@ function footer() {
     </div>
     <div class="f-bottom">
       <p>© <span data-year>2026</span> ${company.legal} · RCCM ${company.rccm} · NINEA ${company.ninea}. ${t('Tous droits réservés.', 'All rights reserved.')}</p>
-      <ul><li><a href="a-propos.html">${t('À propos', 'About')}</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="dakar.html">Dakar</a></li><li><a href="thies.html">Thiès</a></li><li><a href="tivaouane.html">Tivaouane</a></li><li><a href="mentions-legales.html">${t('Mentions légales', 'Legal notice')}</a></li></ul>
+      <ul><li><a href="a-propos.html">${t('À propos', 'About')}</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="zones-intervention.html">${t("Zones d'intervention", 'Service areas')}</a></li><li><a href="dakar.html">Dakar</a></li><li><a href="thies.html">Thiès</a></li><li><a href="tivaouane.html">Tivaouane</a></li><li><a href="mentions-legales.html">${t('Mentions légales', 'Legal notice')}</a></li></ul>
     </div>
   </div>
 </footer>

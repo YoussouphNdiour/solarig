@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { forageBody, surfaceBody, forageFaq, surfaceFaq } from './src/landing.mjs';
 import { seoPages, seoBody } from './src/seo-pages.mjs';
-import { zonePages, zoneLd, zoneBody } from './src/zones.mjs';
+import { zonePages, zoneLd, zoneBody, zonesHubBody } from './src/zones.mjs';
 import { company, services, products, productFamilies, projects, faq, cities, aboutValues, steps, lang, t, setLang, nb } from './src/data.mjs';
 import { page, icon, esc, waLink, asset, setInlineCss, breadcrumbJsonLd, faqPageJsonLd, catalogueJsonLd, projectJsonLd, articleJsonLd } from './src/layout.mjs';
 import {
@@ -449,7 +449,15 @@ ${ctaBand()}`,
     });
   });
 
-  // ---------- Pages « zone d'intervention » : référencées (sitemap, llms.txt) mais NON liées depuis le site ----------
+  // ---------- Zones d'intervention : page-pivot (liée depuis le pied de page) + une page par ville ----------
+  add('zones-intervention.html', {
+    active: '',
+    image: 'thiambene-3',
+    title: t("Zones d'intervention : forage et pompage solaire au Sénégal", 'Service areas: solar borehole and pumping across Senegal'),
+    description: t("SOLARIG intervient dans tout le Sénégal depuis ses agences de Dakar, Thiès et Tivaouane : forage solaire, pompage solaire, énergie solaire à Touba, Kaolack, Mbour, Saint-Louis, Ziguinchor, Kolda, Tambacounda, Kédougou et plus.", 'SOLARIG operates across Senegal from its Dakar, Thiès and Tivaouane offices: solar borehole, solar pumping and solar energy in Touba, Kaolack, Mbour, Saint-Louis, Ziguinchor, Kolda, Tambacounda, Kédougou and more.'),
+    ld: crumbLd([[t("Zones d'intervention", 'Service areas'), 'zones-intervention.html']]),
+    body: zonesHubBody({ pageHero }, zonePages(lang)),
+  });
   zonePages(lang).forEach((p) => {
     add(p.file, { active: '', image: p.image, title: p.title, description: p.description, ld: zoneLd(p), body: zoneBody(p, { pageHero }) });
   });
@@ -590,8 +598,8 @@ console.log(`${total} pages générées (français dans public/, anglais dans pu
 setLang('fr');
 const today = new Date().toISOString().slice(0, 10);
 const serviceFiles = [...services.map((s) => `${s.slug}.html`), 'forage-solaire.html', 'pompe-de-surface-solaire.html', 'pompe-immergee-solaire.html', 'vanne-connectee-irrigation.html', 'camera-solaire-surveillance.html', 'chauffe-eau-solaire.html', 'frigo-congelateur-solaire.html', 'eclairage-solaire.html', 'climatiseur-solaire.html'];
-const isZone = (f) => f.startsWith('forage-pompage-solaire-');
-const priority = (f) => isZone(f) ? '0.5' : f === 'index.html' ? '1.0' : f === 'blog.html' ? '0.8' : serviceFiles.includes(f) || f === 'catalogue.html' ? '0.9' : f.startsWith('projet-') || f === 'realisations.html' || f === 'dakar.html' || f === 'thies.html' || f === 'tivaouane.html' ? '0.8' : /404|mentions-legales/.test(f) ? '0.3' : '0.6';
+const isZone = (f) => f.startsWith('forage-pompage-solaire-') || f === 'zones-intervention.html';
+const priority = (f) => f === 'zones-intervention.html' ? '0.7' : isZone(f) ? '0.5' : f === 'index.html' ? '1.0' : f === 'blog.html' ? '0.8' : serviceFiles.includes(f) || f === 'catalogue.html' ? '0.9' : f.startsWith('projet-') || f === 'realisations.html' || f === 'dakar.html' || f === 'thies.html' || f === 'tivaouane.html' ? '0.8' : /404|mentions-legales/.test(f) ? '0.3' : '0.6';
 const changefreq = (f) => f === 'index.html' || f === 'catalogue.html' || f === 'blog.html' ? 'weekly' : f === 'mentions-legales.html' ? 'yearly' : 'monthly';
 const urlEntries = allPages.fr
   .filter((f) => f !== '404.html' && !f.startsWith('blog-'))
@@ -656,6 +664,7 @@ Autres gammes disponibles sur demande : pompes DC, AC, électriques avec variate
 
 ## Zones d'intervention : forage et pompage solaire par ville
 
+- [Toutes les zones d'intervention](${company.url}/zones-intervention.html)
 ${zonePages('fr').map((p) => `- [${p.z.city} (${p.z.region})](${company.url}/${p.file})`).join('\n')}
 
 ## Réalisations

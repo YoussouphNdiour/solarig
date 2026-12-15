@@ -47,6 +47,7 @@ Autres gammes disponibles sur demande : pompes DC, AC, électriques avec variate
 
 ## Zones d'intervention : forage et pompage solaire par ville
 
+- [Toutes les zones d'intervention](https://www.solarig.sn/zones-intervention.html)
 - [Touba (Diourbel)](https://www.solarig.sn/forage-pompage-solaire-touba.html)
 - [Kaolack (Kaolack)](https://www.solarig.sn/forage-pompage-solaire-kaolack.html)
 - [Mbour (Thiès)](https://www.solarig.sn/forage-pompage-solaire-mbour.html)

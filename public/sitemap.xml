@@ -469,6 +469,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.solarig.sn/pompe-immergee-solaire.html" />
   </url>
   <url>
+    <loc>https://www.solarig.sn/zones-intervention.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.solarig.sn/zones-intervention.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.solarig.sn/en/zones-intervention.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.solarig.sn/zones-intervention.html" />
+  </url>
+  <url>
+    <loc>https://www.solarig.sn/en/zones-intervention.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.solarig.sn/zones-intervention.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.solarig.sn/en/zones-intervention.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.solarig.sn/zones-intervention.html" />
+  </url>
+  <url>
     <loc>https://www.solarig.sn/forage-pompage-solaire-touba.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>

@@ -121,3 +121,25 @@ export function zoneBody(p, { pageHero }) {
 </section>
 ${ctaBand()}`;
 }
+
+// Page-pivot « Zones d'intervention » : liée depuis le pied de page, elle relie les pages ville (aucune page orpheline).
+export function zonesHubBody({ pageHero }, pages) {
+  const ags = company.agencies;
+  return `${pageHero({ kickerText: t('Zones d’intervention', 'Service areas'), title: t('Forage et pompage solaire partout au Sénégal.', 'Solar borehole and pumping across Senegal.'), lead: t("SOLARIG intervient depuis ses agences de Dakar, Thiès et Tivaouane et livre le matériel sur site. Trouvez votre ville et demandez un devis gratuit.", 'SOLARIG operates from its offices in Dakar, Thiès and Tivaouane and delivers equipment to site. Find your city and request a free quote.'), image: 'thiambene-3', alt: t('Champ solaire d’un forage installé par SOLARIG', 'Solar array of a borehole installed by SOLARIG'), crumbs: [[t('Zones d’intervention', 'Service areas')]], actions: true })}
+<section class="section">
+  <div class="wrap">
+    ${kicker(t('Nos agences', 'Our offices'))}
+    <h2>${t('Trois agences, tout le pays.', 'Three offices, the whole country.')}</h2>
+    <ul class="focus-grid">${ags.map((a) => `<li><a class="focus-card" href="${a.id}.html">${icon('pin')}<strong>${a.city}</strong><span>${esc(a.address || t('Agence de', 'Office in') + ' ' + a.city)}</span><em>${t('Voir l’agence', 'See the office')} ${icon('arrow')}</em></a></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="section section-mist">
+  <div class="wrap">
+    ${kicker(t('Villes et régions', 'Cities and regions'))}
+    <h2>${t('Forage solaire, pompage solaire et énergie solaire par ville.', 'Solar borehole, solar pumping and solar energy by city.')}</h2>
+    <ul class="focus-grid">${pages.map((p) => `<li><a class="focus-card" href="${p.file}">${icon('drop')}<strong>${p.z.city}</strong><span>${esc(t('Région de', 'Region of'))} ${esc(p.z.region)} · ${t('intervention depuis', 'from')} ${p.ag.city}</span><em>${t('Découvrir', 'Discover')} ${icon('arrow')}</em></a></li>`).join('')}</ul>
+    <p class="fineprint">${t('Votre localité n’est pas listée ? Écrivez-nous : nous intervenons dans tout le Sénégal.', 'Your town is not listed? Write to us: we operate across Senegal.')}</p>
+  </div>
+</section>
+${ctaBand()}`;
+}
