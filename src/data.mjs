@@ -60,6 +60,7 @@ function build() {
       offers: [
         [t('Étude et test de débit', 'Study and flow test'), t("Relevé du besoin en eau, niveau dynamique, hauteur manométrique : on dimensionne la pompe et le champ solaire au plus juste.", 'Water need, dynamic level and head survey: we size the pump and the solar array precisely.')],
         [t('Pompes solaires immergées', 'Submersible solar pumps'), t("Hybrides AC/DC de 1 500 W à 22 kW, pompes DC 3 000 W, pompes de forage 7,5 et 11 kW : fonctionnent au soleil ou sur secteur selon le modèle.", 'Hybrid AC/DC from 1,500 W to 22 kW, 3,000 W DC pumps, 7.5 and 11 kW borehole pumps: they run on sun or mains depending on the model.')],
+        [t('Marques de pompes', 'Pump brands'), t('Pompes Likou, Lorentz et Pedrollo, choisies selon votre forage, votre débit et votre alimentation.', 'Likou, Lorentz and Pedrollo pumps, chosen to suit your borehole, flow and supply.')],
         [t('Panneaux, structures et contrôleur', 'Panels, structures and controller'), t('Champ solaire au sol ou sur support, contrôleur MPPT, protections, câbles submersibles et colonnes PVC filetées.', 'Ground or rack-mounted solar array, MPPT controller, protections, submersible cables and threaded PVC column pipes.')],
         [t('Installation et mise en service', 'Installation and commissioning'), t("Pose des structures, montage des panneaux, descente de la pompe, raccordement et essai de débit en sortie de forage.", 'Structure installation, panel mounting, pump lowering, wiring and flow test at the borehole outlet.')],
         [t('Suivi et dépannage', 'Follow-up and repairs'), t('Contrôles, diagnostic de panne, remplacement de pompe ou de contrôleur, pièces disponibles.', 'Inspections, fault diagnosis, pump or controller replacement, spare parts available.')],
@@ -957,6 +958,9 @@ function build() {
     {
       title: t('Produits et fourniture', 'Products and supply'),
       items: [
+        [t('Quelles marques de pompes proposez-vous ?', 'Which pump brands do you offer?'),
+          t("SOLARIG propose des pompes Likou, Lorentz et Pedrollo, en plus de ses pompes hybrides AC/DC et DC. Demandez la référence, le prix et la disponibilité par WhatsApp : nous envoyons la fiche technique.",
+            "SOLARIG offers Likou, Lorentz and Pedrollo pumps, in addition to its hybrid AC/DC and DC pumps. Ask for the reference, price and availability on WhatsApp: we send the datasheet.")],
         [t('Vendez-vous le matériel seul, sans installation ?', 'Do you sell equipment without installation?'),
           t("Oui. SOLARIG est importateur et fournisseur : installateurs, entreprises de forage, revendeurs et particuliers peuvent acheter pompes, câbles, colonnes et panneaux. Demandez un prix sur WhatsApp, nous répondons avec disponibilité et conditions.",
             "Yes. SOLARIG is an importer and supplier: installers, drilling companies, resellers and individuals can buy pumps, cables, pipes and panels. Ask for a price on WhatsApp and we reply with availability and terms.")],

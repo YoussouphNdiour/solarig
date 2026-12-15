@@ -188,6 +188,88 @@ export const seoPages = () => [
     ],
     related: [['forage-solaire.html', t('Forage solaire', 'Solar borehole')], ['eclairage-solaire.html', t('Éclairage solaire', 'Solar lighting')], ['vanne-connectee-irrigation.html', t('Vanne connectée', 'Connected valve')]],
   },
+  // ---------------------------------------------------------------- MARQUES DE POMPES
+  {
+    file: 'pompes-likou.html',
+    image: 'afriagro-2',
+    title: t('Pompe solaire Likou au Sénégal : prix, fiche technique', 'Likou solar pump in Senegal: price, datasheet'),
+    description: t("Pompes solaires Likou au Sénégal : SOLARIG importe et fournit les pompes Likou pour forages et irrigation. Demandez le prix, la fiche technique et la disponibilité (750 W, 1 500 W, 2 200 W…).", 'Likou solar pumps in Senegal: SOLARIG imports and supplies Likou pumps for boreholes and irrigation. Ask for the price, datasheet and availability (750 W, 1,500 W, 2,200 W…).'),
+    kickerText: t('Marque Likou', 'Likou brand'),
+    h1: t('Pompe solaire Likou au Sénégal.', 'Likou solar pump in Senegal.'),
+    lead: t("SOLARIG importe et fournit les pompes solaires Likou pour forages, puits et irrigation, avec le conseil d'un ingénieur et l'installation si vous le souhaitez.", 'SOLARIG imports and supplies Likou solar pumps for boreholes, wells and irrigation, with an engineer’s advice and installation if you want it.'),
+    alt: t('Chantier de pompage solaire SOLARIG', 'SOLARIG solar pumping site'),
+    h2: t('Les pompes Likou chez SOLARIG.', 'Likou pumps at SOLARIG.'),
+    intro: t("Vous cherchez une pompe Likou de 750 W, 1 500 W ou 2 200 W ? Indiquez la profondeur de votre forage, le débit voulu et votre alimentation (panneaux solaires, secteur ou les deux) : nous vous répondons avec la référence adaptée, la fiche technique, le prix et la disponibilité.", 'Looking for a Likou pump of 750 W, 1,500 W or 2,200 W? Give your borehole depth, the flow you want and your supply (solar panels, mains or both): we reply with the suitable reference, the datasheet, the price and availability.'),
+    offers: [
+      [t('Choix de la bonne référence', 'Choosing the right reference'), t('Profondeur, débit, hauteur manométrique et alimentation déterminent la puissance de pompe à retenir.', 'Depth, flow, head and supply determine the pump rating to choose.')],
+      [t('Fiche technique sur demande', 'Datasheet on request'), t('Nous envoyons la fiche technique de la référence demandée par WhatsApp.', 'We send the datasheet of the requested reference on WhatsApp.')],
+      [t('Champ solaire dimensionné', 'Sized solar array'), t('Panneaux, contrôleur, câbles et colonnes calculés pour la pompe retenue.', 'Panels, controller, cables and pipes calculated for the chosen pump.')],
+      [t('Installation par nos équipes', 'Installed by our teams'), t('Pose, mise en service et essai de débit en sortie de forage.', 'Installation, commissioning and a flow test at the borehole outlet.')],
+    ],
+    aside: [t('Prix d’une pompe Likou ?', 'Price of a Likou pump?'), t("Précisez la puissance, la profondeur et votre ville : nous répondons avec la disponibilité et les conditions.", 'Give the rating, depth and your city: we reply with availability and terms.'), t('Bonjour SOLARIG, je souhaite un prix et la fiche technique pour une pompe solaire Likou.', 'Hello SOLARIG, I would like a price and the datasheet for a Likou solar pump.')],
+    productSlugs: ['pompe-hybride-1500', 'pompe-dc-3000', 'cables-submersibles', 'variateur-solaire'],
+    projectSlugs: ['forage-solaire-thiabenne-samb'],
+    faq: [
+      [t('SOLARIG vend-il des pompes Likou ?', 'Does SOLARIG sell Likou pumps?'), t("Oui, SOLARIG importe et fournit des pompes Likou. Demandez la référence et la disponibilité par WhatsApp.", 'Yes, SOLARIG imports and supplies Likou pumps. Ask for the reference and availability on WhatsApp.')],
+      [t('Où trouver la fiche technique d’une pompe Likou ?', 'Where can I find a Likou pump datasheet?'), t("Écrivez-nous avec la puissance souhaitée : nous envoyons la fiche technique de la référence.", 'Write to us with the rating you want: we send the reference’s datasheet.')],
+      [t('Quelle pompe Likou pour mon forage ?', 'Which Likou pump for my borehole?'), t("Cela dépend de la profondeur, du débit et de l'alimentation. Donnez-nous ces trois informations : nous recommandons la référence et dimensionnons le champ solaire.", 'It depends on depth, flow and supply. Give us these three details: we recommend the reference and size the solar array.')],
+    ],
+    related: [['marques-pompes.html', t('Marques de pompes', 'Pump brands')], ['pompe-immergee-solaire.html', t('Pompe immergée solaire', 'Submersible solar pump')], ['forage-solaire.html', t('Forage solaire', 'Solar borehole')]],
+  },
+  {
+    file: 'pompes-lorentz.html',
+    image: 'champ-afriagro',
+    title: t('Pompe solaire Lorentz au Sénégal : fourniture et installation', 'Lorentz solar pump in Senegal: supply and installation'),
+    description: t("Pompes solaires Lorentz au Sénégal : SOLARIG fournit et installe les pompes Lorentz pour forages, puits et irrigation. Demandez le prix, la fiche technique et la disponibilité.", 'Lorentz solar pumps in Senegal: SOLARIG supplies and installs Lorentz pumps for boreholes, wells and irrigation. Ask for the price, datasheet and availability.'),
+    kickerText: t('Marque Lorentz', 'Lorentz brand'),
+    h1: t('Pompe solaire Lorentz au Sénégal.', 'Lorentz solar pump in Senegal.'),
+    lead: t("Lorentz est une marque de pompage solaire d'origine allemande. SOLARIG fournit les pompes Lorentz et les installe avec le champ solaire adapté.", 'Lorentz is a solar pumping brand of German origin. SOLARIG supplies Lorentz pumps and installs them with the suitable solar array.'),
+    alt: t('Champ solaire de pompage installé par SOLARIG', 'Pumping solar array installed by SOLARIG'),
+    h2: t('Les pompes Lorentz chez SOLARIG.', 'Lorentz pumps at SOLARIG.'),
+    intro: t("Pour un forage ou un puits, nous choisissons la pompe Lorentz selon la profondeur, le débit et l'ensoleillement, puis nous dimensionnons les panneaux, le contrôleur, les câbles et les colonnes. Demandez la référence, la fiche technique, le prix et la disponibilité.", 'For a borehole or well, we choose the Lorentz pump according to depth, flow and sunshine, then size the panels, controller, cables and pipes. Ask for the reference, datasheet, price and availability.'),
+    offers: [
+      [t('Pompage solaire direct', 'Direct solar pumping'), t('Un pompage alimenté par le soleil, sans gasoil ni facture d’électricité.', 'Pumping powered by the sun, with no diesel and no electricity bill.')],
+      [t('Dimensionnement par un ingénieur', 'Engineer sizing'), t('Débit, hauteur manométrique et champ solaire calculés pour votre site.', 'Flow, head and solar array calculated for your site.')],
+      [t('Fiche technique sur demande', 'Datasheet on request'), t('Nous envoyons la fiche technique de la référence par WhatsApp.', 'We send the reference’s datasheet on WhatsApp.')],
+      [t('Installation et suivi', 'Installation and follow-up'), t('Pose, mise en service, essai de débit et dépannage.', 'Installation, commissioning, flow test and repairs.')],
+    ],
+    aside: [t('Prix d’une pompe Lorentz ?', 'Price of a Lorentz pump?'), t("Précisez la profondeur, le débit et votre ville : nous répondons avec la disponibilité et les conditions.", 'Give the depth, flow and your city: we reply with availability and terms.'), t('Bonjour SOLARIG, je souhaite un prix et la fiche technique pour une pompe solaire Lorentz.', 'Hello SOLARIG, I would like a price and the datasheet for a Lorentz solar pump.')],
+    productSlugs: ['pompe-hybride-22kw', 'pompe-dc-3000', 'cables-submersibles', 'colonnes-pvc'],
+    projectSlugs: ['forage-solaire-thiabenne-samb', 'pompage-solaire-afrite-agro'],
+    faq: [
+      [t('SOLARIG fournit-il des pompes Lorentz ?', 'Does SOLARIG supply Lorentz pumps?'), t("Oui, SOLARIG fournit des pompes Lorentz. Demandez la référence et la disponibilité par WhatsApp.", 'Yes, SOLARIG supplies Lorentz pumps. Ask for the reference and availability on WhatsApp.')],
+      [t('Installez-vous aussi la pompe Lorentz ?', 'Do you also install the Lorentz pump?'), t("Oui : étude, fourniture, pose des panneaux et de la pompe, mise en service et essai de débit.", 'Yes: study, supply, installation of panels and pump, commissioning and flow test.')],
+      [t('Quelle différence avec une pompe hybride AC/DC ?', 'What is the difference from a hybrid AC/DC pump?'), t("Les deux fonctionnent au soleil ; une pompe hybride peut aussi être alimentée par le secteur ou un groupe. Nous comparons les options selon votre besoin.", 'Both run on solar; a hybrid pump can also be fed from the mains or a generator. We compare the options for your need.')],
+    ],
+    related: [['marques-pompes.html', t('Marques de pompes', 'Pump brands')], ['pompe-immergee-solaire.html', t('Pompe immergée solaire', 'Submersible solar pump')], ['forage-solaire.html', t('Forage solaire', 'Solar borehole')]],
+  },
+  {
+    file: 'pompes-pedrollo.html',
+    image: 'thiambene-tete-forage',
+    title: t('Pompe Pedrollo au Sénégal : pompe de surface, immergée, solaire', 'Pedrollo pump in Senegal: surface, submersible, solar'),
+    description: t("Pompes Pedrollo au Sénégal : SOLARIG fournit les pompes de surface et immergées Pedrollo et les alimente en solaire avec un variateur de pompage. Prix, fiche technique et disponibilité sur demande.", 'Pedrollo pumps in Senegal: SOLARIG supplies Pedrollo surface and submersible pumps and powers them with solar through a pumping drive. Price, datasheet and availability on request.'),
+    kickerText: t('Marque Pedrollo', 'Pedrollo brand'),
+    h1: t('Pompe Pedrollo au Sénégal, alimentée en solaire.', 'Pedrollo pump in Senegal, powered by solar.'),
+    lead: t("Pedrollo est un fabricant italien de pompes électriques. SOLARIG fournit les pompes Pedrollo et les alimente avec un champ solaire grâce à un variateur de pompage.", 'Pedrollo is an Italian maker of electric pumps. SOLARIG supplies Pedrollo pumps and powers them with a solar array through a pumping drive.'),
+    alt: t('Tête de forage équipée par SOLARIG', 'Wellhead equipped by SOLARIG'),
+    h2: t('Les pompes Pedrollo chez SOLARIG.', 'Pedrollo pumps at SOLARIG.'),
+    intro: t("Une pompe électrique AC comme la Pedrollo se branche sur un variateur de pompage solaire, qui la fait tourner directement depuis les panneaux. Nous choisissons la pompe, le variateur et le champ solaire ensemble, pour un pompage de surface ou en forage.", 'An AC electric pump like the Pedrollo connects to a solar pumping drive, which runs it straight from the panels. We choose the pump, drive and solar array together, for surface pumping or borehole use.'),
+    offers: [
+      [t('Pompes de surface et immergées', 'Surface and submersible pumps'), t('Selon la profondeur de l’eau : surface pour bassins et puits peu profonds, immergée pour forages.', 'Depending on water depth: surface for basins and shallow wells, submersible for boreholes.')],
+      [t('Variateur de pompage solaire', 'Solar pumping drive'), t('Fait fonctionner la pompe AC sur les panneaux, avec suivi du point de puissance maximale.', 'Runs the AC pump from the panels, with maximum power point tracking.')],
+      [t('Fiche technique sur demande', 'Datasheet on request'), t('Nous envoyons la fiche technique de la référence par WhatsApp.', 'We send the reference’s datasheet on WhatsApp.')],
+      [t('Installation par nos équipes', 'Installed by our teams'), t('Pose, raccordement, protections électriques et essai de débit.', 'Installation, wiring, electrical protection and flow test.')],
+    ],
+    aside: [t('Prix d’une pompe Pedrollo ?', 'Price of a Pedrollo pump?'), t("Précisez l'usage, la profondeur et votre ville : nous répondons avec la référence, la disponibilité et les conditions.", 'Give the use, depth and your city: we reply with the reference, availability and terms.'), t('Bonjour SOLARIG, je souhaite un prix et la fiche technique pour une pompe Pedrollo.', 'Hello SOLARIG, I would like a price and the datasheet for a Pedrollo pump.')],
+    productSlugs: ['pompe-surface', 'pompe-forage-4sd12-32', 'pompe-forage-6sp46-7', 'variateur-solaire'],
+    projectSlugs: ['pompage-solaire-keur-momar-sarr'],
+    faq: [
+      [t('SOLARIG vend-il des pompes Pedrollo ?', 'Does SOLARIG sell Pedrollo pumps?'), t("Oui, SOLARIG fournit des pompes Pedrollo. Demandez la référence et la disponibilité par WhatsApp.", 'Yes, SOLARIG supplies Pedrollo pumps. Ask for the reference and availability on WhatsApp.')],
+      [t('Peut-on alimenter une pompe Pedrollo avec des panneaux solaires ?', 'Can a Pedrollo pump be powered with solar panels?'), t("Oui, avec un variateur de pompage solaire adapté à la pompe et un champ solaire dimensionné. Nous réalisons l'ensemble.", 'Yes, with a solar pumping drive suited to the pump and a sized solar array. We do the whole system.')],
+      [t('Pompe de surface ou immergée ?', 'Surface or submersible pump?'), t("La pompe de surface n'aspire que sur quelques mètres ; au-delà, une pompe immergée est nécessaire. Nous vérifions votre niveau d'eau.", 'A surface pump only draws over a few metres; beyond that a submersible pump is needed. We check your water level.')],
+    ],
+    related: [['marques-pompes.html', t('Marques de pompes', 'Pump brands')], ['pompe-de-surface-solaire.html', t('Pompe de surface solaire', 'Solar surface pump')], ['pompe-immergee-solaire.html', t('Pompe immergée solaire', 'Submersible solar pump')]],
+  },
   // ---------------------------------------------------------------- POMPE IMMERGEE
   {
     file: 'pompe-immergee-solaire.html',
@@ -257,6 +339,35 @@ ${c.projectSlugs.length ? `<section class="section">
 <section class="section${c.projectSlugs.length ? ' section-mist' : ''}">
   <div class="wrap faq-wrap">${faqGroups([{ title: `${c.kickerText} : ${t('vos questions', 'your questions')}`, items: c.faq }])}
     <p class="fineprint">${t('Voir aussi :', 'See also:')} ${c.related.map(([h, l]) => `<a href="${h}">${l}</a>`).join(' · ')}</p>
+  </div>
+</section>`;
+}
+
+export const brandsFaq = () => [
+  [t('Quelles marques de pompes solaires proposez-vous ?', 'Which solar pump brands do you offer?'), t("Likou, Lorentz et Pedrollo, ainsi que nos pompes hybrides AC/DC et DC. Demandez la référence, le prix et la disponibilité par WhatsApp.", 'Likou, Lorentz and Pedrollo, as well as our hybrid AC/DC and DC pumps. Ask for the reference, price and availability on WhatsApp.')],
+  [t('Quelle marque choisir pour mon forage ?', 'Which brand should I choose for my borehole?'), t("Le choix dépend de la profondeur, du débit, de l'alimentation et du budget plutôt que de la marque seule. Nous comparons les options pour votre site.", 'The choice depends on depth, flow, supply and budget rather than the brand alone. We compare the options for your site.')],
+  [t('Fournissez-vous la fiche technique avant l’achat ?', 'Do you provide the datasheet before purchase?'), t("Oui : écrivez-nous avec la référence ou la puissance souhaitée, nous envoyons la fiche technique par WhatsApp.", 'Yes: write to us with the reference or rating you want, we send the datasheet on WhatsApp.')],
+];
+
+export function brandsHubBody({ pageHero }) {
+  const cards = [['pompes-likou.html', 'Likou', t('Pompes solaires pour forages et irrigation : 750 W, 1 500 W, 2 200 W… sur demande.', 'Solar pumps for boreholes and irrigation: 750 W, 1,500 W, 2,200 W… on request.')], ['pompes-lorentz.html', 'Lorentz', t("Pompage solaire d'origine allemande, pour forages et puits.", 'German-origin solar pumping, for boreholes and wells.')], ['pompes-pedrollo.html', 'Pedrollo', t('Pompes de surface et immergées, alimentées en solaire par variateur.', 'Surface and submersible pumps, powered by solar through a drive.')]];
+  return `${pageHero({ kickerText: t('Marques', 'Brands'), title: t('Marques de pompes : Likou, Lorentz, Pedrollo.', 'Pump brands: Likou, Lorentz, Pedrollo.'), lead: t("SOLARIG importe et fournit des pompes Likou, Lorentz et Pedrollo, en plus de ses pompes hybrides AC/DC et DC. Choisissez une marque ou laissez nos ingénieurs recommander la bonne référence.", 'SOLARIG imports and supplies Likou, Lorentz and Pedrollo pumps, in addition to its hybrid AC/DC and DC pumps. Pick a brand or let our engineers recommend the right reference.'), image: 'thiambene-3', alt: t('Champ solaire d’un forage installé par SOLARIG', 'Solar array of a borehole installed by SOLARIG'), crumbs: [[t('Catalogue', 'Catalogue'), 'catalogue.html'], [t('Marques de pompes', 'Pump brands')]] })}
+<section class="section">
+  <div class="wrap">
+    ${kicker(t('Nos marques', 'Our brands'))}
+    <h2>${t('Trois marques, une même exigence.', 'Three brands, one standard.')}</h2>
+    <ul class="focus-grid">${cards.map(([h, n, d]) => `<li><a class="focus-card" href="${h}">${icon('drop')}<strong>${n}</strong><span>${d}</span><em>${t('Voir la marque', 'See the brand')} ${icon('arrow')}</em></a></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="section section-mist">
+  <div class="wrap">
+    <div class="section-head"><div>${kicker(t('Catalogue', 'Catalogue'))}<h2>${t('Nos pompes SOLARIG.', 'Our SOLARIG pumps.')}</h2></div><a class="btn btn-outline" href="catalogue.html">${t('Tout le catalogue', 'Full catalogue')} ${icon('arrow')}</a></div>
+    ${prods(['pompe-hybride-1500', 'pompe-hybride-22kw', 'pompe-dc-3000', 'pompe-surface'])}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap faq-wrap">${faqGroups([{ title: t('Marques de pompes : vos questions', 'Pump brands: your questions'), items: brandsFaq() }])}
+    <p class="fineprint">${t('Voir aussi :', 'See also:')} <a href="pompe-immergee-solaire.html">${t('pompe immergée solaire', 'submersible solar pump')}</a> · <a href="forage-solaire.html">${t('forage solaire', 'solar borehole')}</a> · <a href="pompe-de-surface-solaire.html">${t('pompe de surface solaire', 'solar surface pump')}</a></p>
   </div>
 </section>`;
 }

@@ -1,7 +1,7 @@
 // Génère le site SOLARIG : français dans public/, anglais dans public/en/ — usage : node build.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { forageBody, surfaceBody, forageFaq, surfaceFaq } from './src/landing.mjs';
-import { seoPages, seoBody } from './src/seo-pages.mjs';
+import { seoPages, seoBody, brandsHubBody, brandsFaq } from './src/seo-pages.mjs';
 import { zonePages, zoneLd, zoneBody, zonesHubBody } from './src/zones.mjs';
 import { company, services, products, productFamilies, projects, faq, cities, aboutValues, steps, lang, t, setLang, nb } from './src/data.mjs';
 import { page, icon, esc, waLink, asset, setInlineCss, breadcrumbJsonLd, faqPageJsonLd, catalogueJsonLd, projectJsonLd, articleJsonLd } from './src/layout.mjs';
@@ -49,8 +49,8 @@ function buildPages() {
     image: 'champ-afriagro',
     title: t('SOLARIG | Forage solaire et pompage solaire au Sénégal – pompes, panneaux', 'SOLARIG | Solar borehole and solar pumping in Senegal – pumps, panels'),
     description: t(
-      "Forage solaire et pompage solaire au Sénégal : SOLARIG importe et installe pompes immergées et de surface, panneaux bifaciaux, câbles et colonnes PVC, onduleurs et batteries. Agences à Dakar, Thiès et Tivaouane.",
-      'Solar borehole and solar pumping in Senegal: SOLARIG imports and installs submersible and surface pumps, bifacial panels, cables and PVC pipes, inverters and batteries. Offices in Dakar, Thiès and Tivaouane.'
+      "Forage solaire et pompage solaire au Sénégal : SOLARIG importe et installe pompes immergées et de surface (Likou, Lorentz, Pedrollo), panneaux bifaciaux, câbles et colonnes PVC, onduleurs et batteries. Agences à Dakar, Thiès et Tivaouane.",
+      'Solar borehole and solar pumping in Senegal: SOLARIG imports and installs submersible and surface pumps (Likou, Lorentz, Pedrollo), bifacial panels, cables and PVC pipes, inverters and batteries. Offices in Dakar, Thiès and Tivaouane.'
     ),
     body: [
       homeHero(),
@@ -210,6 +210,7 @@ ${lightboxShell()}`,
         ['frigo-congelateur-solaire.html', 'snow', t('Frigo et congélateur solaires', 'Solar fridge and freezer'), t('Du froid sans réseau ni groupe électrogène.', 'Cooling without the grid or a generator.')],
         ['climatiseur-solaire.html', 'wind', t('Climatiseur solaire', 'Solar air conditioner'), t('Climatiser avec le soleil.', 'Cooling with the sun.')],
         ['eclairage-solaire.html', 'bolt', t('Éclairage solaire', 'Solar lighting'), t('Projecteurs de 20 à 800 W, lampadaires.', 'Floodlights from 20 to 800 W, street lights.')],
+        ['marques-pompes.html', 'drop', t('Marques de pompes', 'Pump brands'), t('Likou, Lorentz et Pedrollo.', 'Likou, Lorentz and Pedrollo.')],
         ['vanne-connectee-irrigation.html', 'drop', t('Vanne connectée', 'Connected valve'), t('Irriguer vos parcelles à distance.', 'Irrigate your plots remotely.')],
         ['camera-solaire-surveillance.html', 'shield', t('Caméra solaire', 'Solar camera'), t('Surveiller les sites isolés sans réseau.', 'Watch over remote sites with no mains power.')]]
         .map(([h, ic, ti, d]) => `<li><a class="focus-card" href="${h}">${icon(ic)}<strong>${ti}</strong><span>${d}</span><em>${t('Découvrir', 'Discover')} ${icon('arrow')}</em></a></li>`).join('')}
@@ -449,6 +450,16 @@ ${ctaBand()}`,
     });
   });
 
+  // ---------- Marques de pompes (Likou, Lorentz, Pedrollo) ----------
+  add('marques-pompes.html', {
+    active: 'catalogue',
+    image: 'thiambene-3',
+    title: t('Marques de pompes solaires : Likou, Lorentz, Pedrollo', 'Solar pump brands: Likou, Lorentz, Pedrollo'),
+    description: t("SOLARIG importe et fournit des pompes Likou, Lorentz et Pedrollo au Sénégal, ainsi que ses pompes hybrides AC/DC et DC. Prix, fiche technique et disponibilité sur demande.", 'SOLARIG imports and supplies Likou, Lorentz and Pedrollo pumps in Senegal, as well as its hybrid AC/DC and DC pumps. Price, datasheet and availability on request.'),
+    ld: ldBoth([t('Marques de pompes', 'Pump brands'), 'marques-pompes.html'], brandsFaq()),
+    body: `${brandsHubBody({ pageHero })}\n${ctaBand()}`,
+  });
+
   // ---------- Zones d'intervention : page-pivot (liée depuis le pied de page) + une page par ville ----------
   add('zones-intervention.html', {
     active: '',
@@ -597,7 +608,7 @@ console.log(`${total} pages générées (français dans public/, anglais dans pu
 // ==========================================================================
 setLang('fr');
 const today = new Date().toISOString().slice(0, 10);
-const serviceFiles = [...services.map((s) => `${s.slug}.html`), 'forage-solaire.html', 'pompe-de-surface-solaire.html', 'pompe-immergee-solaire.html', 'vanne-connectee-irrigation.html', 'camera-solaire-surveillance.html', 'chauffe-eau-solaire.html', 'frigo-congelateur-solaire.html', 'eclairage-solaire.html', 'climatiseur-solaire.html'];
+const serviceFiles = [...services.map((s) => `${s.slug}.html`), 'forage-solaire.html', 'pompe-de-surface-solaire.html', 'pompe-immergee-solaire.html', 'marques-pompes.html', 'pompes-likou.html', 'pompes-lorentz.html', 'pompes-pedrollo.html', 'vanne-connectee-irrigation.html', 'camera-solaire-surveillance.html', 'chauffe-eau-solaire.html', 'frigo-congelateur-solaire.html', 'eclairage-solaire.html', 'climatiseur-solaire.html'];
 const isZone = (f) => f.startsWith('forage-pompage-solaire-') || f === 'zones-intervention.html';
 const priority = (f) => f === 'zones-intervention.html' ? '0.7' : isZone(f) ? '0.5' : f === 'index.html' ? '1.0' : f === 'blog.html' ? '0.8' : serviceFiles.includes(f) || f === 'catalogue.html' ? '0.9' : f.startsWith('projet-') || f === 'realisations.html' || f === 'dakar.html' || f === 'thies.html' || f === 'tivaouane.html' ? '0.8' : /404|mentions-legales/.test(f) ? '0.3' : '0.6';
 const changefreq = (f) => f === 'index.html' || f === 'catalogue.html' || f === 'blog.html' ? 'weekly' : f === 'mentions-legales.html' ? 'yearly' : 'monthly';
@@ -688,6 +699,7 @@ ${blogFr.map((a) => `- [${a.title}](${company.url}/blog-${a.slug}.html) — ${a.
 - [Réalisations](${company.url}/realisations.html)
 - [Blog](${company.url}/blog.html)
 - [Forage solaire](${company.url}/forage-solaire.html) · [Pompe de surface solaire](${company.url}/pompe-de-surface-solaire.html) · [Pompe immergée solaire](${company.url}/pompe-immergee-solaire.html)
+- [Marques de pompes : Likou, Lorentz, Pedrollo](${company.url}/marques-pompes.html) · [Pompes Likou](${company.url}/pompes-likou.html) · [Pompes Lorentz](${company.url}/pompes-lorentz.html) · [Pompes Pedrollo](${company.url}/pompes-pedrollo.html)
 - [Vanne connectée](${company.url}/vanne-connectee-irrigation.html) · [Caméra solaire](${company.url}/camera-solaire-surveillance.html)
 - [Chauffe-eau solaire](${company.url}/chauffe-eau-solaire.html) · [Frigo et congélateur solaires](${company.url}/frigo-congelateur-solaire.html) · [Éclairage solaire](${company.url}/eclairage-solaire.html) · [Climatiseur solaire](${company.url}/climatiseur-solaire.html)
 - [FAQ](${company.url}/faq.html)
@@ -716,6 +728,7 @@ ${services.map((s) => `- ${s.title} : ${s.short} (${company.url}/${s.slug}.html)
 - Frigo et congélateur solaires : ${company.url}/frigo-congelateur-solaire.html
 - Climatiseur solaire : ${company.url}/climatiseur-solaire.html
 - Éclairage solaire : ${company.url}/eclairage-solaire.html
+- Marques de pompes proposées : Likou, Lorentz et Pedrollo : ${company.url}/marques-pompes.html (Likou ${company.url}/pompes-likou.html, Lorentz ${company.url}/pompes-lorentz.html, Pedrollo ${company.url}/pompes-pedrollo.html)
 - Vanne connectée pour irrigation : ${company.url}/vanne-connectee-irrigation.html
 - Caméra de surveillance solaire : ${company.url}/camera-solaire-surveillance.html
 
