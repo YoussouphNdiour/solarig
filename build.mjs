@@ -1,5 +1,8 @@
 // Génère le site SOLARIG : français dans public/, anglais dans public/en/ — usage : node build.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { forageBody, surfaceBody, forageFaq, surfaceFaq } from './src/landing.mjs';
+import { seoPages, seoBody } from './src/seo-pages.mjs';
+import { zonePages, zoneLd, zoneBody } from './src/zones.mjs';
 import { company, services, products, productFamilies, projects, faq, cities, aboutValues, steps, lang, t, setLang, nb } from './src/data.mjs';
 import { page, icon, esc, waLink, asset, setInlineCss, breadcrumbJsonLd, faqPageJsonLd, catalogueJsonLd, projectJsonLd, articleJsonLd } from './src/layout.mjs';
 import {
@@ -44,15 +47,28 @@ function buildPages() {
     preload: imgPreload('champ-afriagro', '(min-width: 900px) 520px, 100vw'),
     active: 'home',
     image: 'champ-afriagro',
-    title: t('SOLARIG – Énergisez le Sénégal avec le solaire | Pompage solaire, pompes, panneaux', 'SOLARIG – Power Senegal with solar | Solar pumping, pumps, panels'),
+    title: t('SOLARIG | Forage solaire et pompage solaire au Sénégal – pompes, panneaux', 'SOLARIG | Solar borehole and solar pumping in Senegal – pumps, panels'),
     description: t(
-      "SOLARIG Technology, importateur et installateur de solutions solaires au Sénégal : pompes solaires immergées, panneaux bifaciaux, câbles submersibles, colonnes PVC, onduleurs et batteries. Agences à Dakar, Thiès et Tivaouane.",
-      'SOLARIG Technology, importer and installer of solar solutions in Senegal: submersible solar pumps, bifacial panels, submersible cables, PVC pipes, inverters and batteries. Offices in Dakar, Thiès and Tivaouane.'
+      "Forage solaire et pompage solaire au Sénégal : SOLARIG importe et installe pompes immergées et de surface, panneaux bifaciaux, câbles et colonnes PVC, onduleurs et batteries. Agences à Dakar, Thiès et Tivaouane.",
+      'Solar borehole and solar pumping in Senegal: SOLARIG imports and installs submersible and surface pumps, bifacial panels, cables and PVC pipes, inverters and batteries. Offices in Dakar, Thiès and Tivaouane.'
     ),
     body: [
       homeHero(),
       ticker(),
       solutionsSection(),
+      `<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>${kicker(t('Notre spécialité', 'Our specialty'))}<h2>${t('Forage et pompage solaire.', 'Solar borehole and pumping.')}</h2></div>
+      <p class="section-intro">${t("Un forage, un bassin ou un champ à irriguer : une pompe, un champ solaire, de l'eau sans gasoil. Choisissez votre besoin.", 'A borehole, a basin or a field to irrigate: a pump, a solar array, water without diesel. Choose your need.')}</p>
+    </div>
+    <ul class="focus-grid">
+      <li><a class="focus-card" href="forage-solaire.html">${icon('drop')}<strong>${t('Forage solaire', 'Solar borehole')}</strong><span>${t('Pompe immergée, panneaux, contrôleur, câbles et colonnes, de l’étude à la mise en eau.', 'Submersible pump, panels, controller, cables and pipes, from study to first water.')}</span><em>${t('Découvrir', 'Discover')} ${icon('arrow')}</em></a></li>
+      <li><a class="focus-card" href="pompe-de-surface-solaire.html">${icon('sun')}<strong>${t('Pompe de surface solaire', 'Solar surface pump')}</strong><span>${t('Irrigation, bassins et transfert d’eau : référence 22 kW à Keur Momar Sarr.', 'Irrigation, basins and water transfer: 22 kW reference in Keur Momar Sarr.')}</span><em>${t('Découvrir', 'Discover')} ${icon('arrow')}</em></a></li>
+      <li><a class="focus-card" href="pompage-solaire.html">${icon('chart')}<strong>${t('Pompage solaire clé en main', 'Turnkey solar pumping')}</strong><span>${t('Étude, dimensionnement, installation et suivi de votre pompage.', 'Study, sizing, installation and follow-up of your pumping system.')}</span><em>${t('Découvrir', 'Discover')} ${icon('arrow')}</em></a></li>
+    </ul>
+  </div>
+</section>`,
       `<section class="section section-mist">
   <div class="wrap">
     <div class="section-head">
@@ -76,8 +92,8 @@ function buildPages() {
   // ---------- Pages solutions ----------
   const svcProducts = {
     'pompage-solaire': ['pompe-hybride-1500', 'pompe-dc-3000', 'pompe-hybride-22kw', 'pompe-forage-4sd12-32', 'pompe-forage-6sp46-7', 'cables-submersibles'],
-    'installation-solaire': ['panneaux-bifaciaux', 'onduleurs-batteries'],
-    'import-fourniture': ['pompe-hybride-1500', 'cables-submersibles', 'colonnes-pvc', 'panneaux-bifaciaux'],
+    'installation-solaire': ['panneaux-bifaciaux', 'onduleurs-batteries', 'chauffe-eau-solaire', 'parafoudre-pv'],
+    'import-fourniture': ['pompe-hybride-1500', 'cables-submersibles', 'colonnes-pvc', 'panneaux-bifaciaux', 'chauffe-eau-solaire', 'projecteur-solaire'],
     'etudes-maintenance': [],
   };
   const afr = projects.find((x) => x.slug === 'pompage-solaire-afrite-agro');
@@ -89,9 +105,9 @@ function buildPages() {
     add(`${s.slug}.html`, {
       active: 'services',
       image: s.image,
-      title: s.title,
+      title: s.seoTitle || s.title,
       ld: crumbLd([[s.title, `${s.slug}.html`]]),
-      description: t(`${s.title} au Sénégal par SOLARIG : ${s.short}`, `${s.title} in Senegal by SOLARIG: ${s.short}`),
+      description: s.seoDesc || t(`${s.title} au Sénégal par SOLARIG : ${s.short}`, `${s.title} in Senegal by SOLARIG: ${s.short}`),
       body: `${pageHero({ kickerText: `${t('Solution', 'Solution')} 0${i + 1}`, title: s.title, lead: s.lead, image: s.image, alt: s.imageAlt, crumbs: [[t('Solutions', 'Solutions'), 'index.html#solutions'], [s.title]] })}
 <section class="section">
   <div class="wrap svc-detail">
@@ -157,13 +173,13 @@ ${lightboxShell()}`,
   add('catalogue.html', {
     active: 'catalogue',
     image: 'prod-pompe-hybride-1500',
-    title: t('Catalogue : pompes solaires, câbles, colonnes, panneaux', 'Catalogue: solar pumps, cables, pipes, panels'),
+    title: t('Catalogue : pompes solaires, chauffe-eau, protections, panneaux', 'Catalogue: solar pumps, water heaters, protection, panels'),
     description: t(
-      "Catalogue SOLARIG : pompes solaires hybrides AC/DC 1 500 W et 22 kW, pompe DC 3 000 W, pompes de forage 4SD12/32 et 6SP46/7, pompe de piscine, câbles submersibles, colonnes PVC et panneaux bifaciaux.",
-      'SOLARIG catalogue: hybrid AC/DC solar pumps 1,500 W and 22 kW, 3,000 W DC pump, 4SD12/32 and 6SP46/7 borehole pumps, pool pump, submersible cables, PVC pipes and bifacial panels.'
+      "Catalogue SOLARIG : pompes solaires hybrides AC/DC 1 500 W et 22 kW, pompe DC 3 000 W, pompes de forage 4SD12/32 et 6SP46/7, pompe de piscine, pompe de surface, câbles submersibles, colonnes PVC, panneaux bifaciaux, chauffe-eau solaires, projecteurs solaires, disjoncteurs et parafoudres photovoltaïques.",
+      'SOLARIG catalogue: hybrid AC/DC solar pumps 1,500 W and 22 kW, 3,000 W DC pump, 4SD12/32 and 6SP46/7 borehole pumps, pool pump, surface pump, submersible cables, PVC pipes, bifacial panels, solar water heaters, solar floodlights, PV circuit breakers and surge protectors.'
     ),
     ld: `${catalogueJsonLd()}`,
-    body: `${pageHero({ kickerText: t('Catalogue', 'Catalogue'), title: t('Pompes, câbles, colonnes et panneaux.', 'Pumps, cables, pipes and panels.'), lead: t("Les références que nous importons et fournissons, avec leurs caractéristiques. Toutes les gammes de pompes immergées sont disponibles : demandez le prix et la disponibilité.", 'The references we import and supply, with their specifications. Every range of submersible pumps is available: ask for price and availability.'), image: 'prod-pompe-hybride-1500', alt: t('Pompe solaire hybride AC/DC 1 500 W avec son contrôleur', 'Hybrid AC/DC 1,500 W solar pump with its controller'), crumbs: [[t('Catalogue', 'Catalogue')]], actions: false })}
+    body: `${pageHero({ kickerText: t('Catalogue', 'Catalogue'), title: t('Pompes, chauffe-eau, protections et panneaux.', 'Pumps, water heaters, protection and panels.'), lead: t("Les références que nous importons et fournissons, avec leurs caractéristiques. Toutes les gammes de pompes immergées sont disponibles : demandez le prix et la disponibilité.", 'The references we import and supply, with their specifications. Every range of submersible pumps is available: ask for price and availability.'), image: 'prod-pompe-hybride-1500', alt: t('Pompe solaire hybride AC/DC 1 500 W avec son contrôleur', 'Hybrid AC/DC 1,500 W solar pump with its controller'), crumbs: [[t('Catalogue', 'Catalogue')]], actions: false })}
 <section class="section cat-sec">
   <div class="wrap">
     <div class="cat-filters" role="group" aria-label="${t('Filtrer par famille', 'Filter by family')}">
@@ -180,6 +196,24 @@ ${lightboxShell()}`,
     <h2>${t('Les pompes en un coup d\'œil.', 'The pumps at a glance.')}</h2>
     ${compareTable()}
     <p class="fineprint">${t("Valeurs maximales issues des fiches techniques. Le débit et la hauteur varient selon le point de fonctionnement : consultez la courbe de chaque pompe.", 'Maximum values from the datasheets. Flow and head vary with the operating point: see each pump’s curve.')}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    ${kicker(t('Par usage', 'By use'))}
+    <h2>${t('Nos gammes, expliquées.', 'Our ranges, explained.')}</h2>
+    <ul class="focus-grid">
+      ${[['forage-solaire.html', 'drop', t('Forage solaire', 'Solar borehole'), t('Pompe, panneaux et installation de A à Z.', 'Pump, panels and installation from A to Z.')],
+        ['pompe-immergee-solaire.html', 'drop', t('Pompe immergée solaire', 'Submersible solar pump'), t('Hybride AC/DC, DC et pompes de forage.', 'Hybrid AC/DC, DC and borehole pumps.')],
+        ['pompe-de-surface-solaire.html', 'sun', t('Pompe de surface solaire', 'Solar surface pump'), t('Irrigation, bassins et transfert d’eau.', 'Irrigation, basins and water transfer.')],
+        ['chauffe-eau-solaire.html', 'sun', t('Chauffe-eau solaire', 'Solar water heater'), t('De 100 à 300 litres, tubes sous vide.', '100 to 300 litres, evacuated tubes.')],
+        ['frigo-congelateur-solaire.html', 'snow', t('Frigo et congélateur solaires', 'Solar fridge and freezer'), t('Du froid sans réseau ni groupe électrogène.', 'Cooling without the grid or a generator.')],
+        ['climatiseur-solaire.html', 'wind', t('Climatiseur solaire', 'Solar air conditioner'), t('Climatiser avec le soleil.', 'Cooling with the sun.')],
+        ['eclairage-solaire.html', 'bolt', t('Éclairage solaire', 'Solar lighting'), t('Projecteurs de 20 à 800 W, lampadaires.', 'Floodlights from 20 to 800 W, street lights.')],
+        ['vanne-connectee-irrigation.html', 'drop', t('Vanne connectée', 'Connected valve'), t('Irriguer vos parcelles à distance.', 'Irrigate your plots remotely.')],
+        ['camera-solaire-surveillance.html', 'shield', t('Caméra solaire', 'Solar camera'), t('Surveiller les sites isolés sans réseau.', 'Watch over remote sites with no mains power.')]]
+        .map(([h, ic, ti, d]) => `<li><a class="focus-card" href="${h}">${icon(ic)}<strong>${ti}</strong><span>${d}</span><em>${t('Découvrir', 'Discover')} ${icon('arrow')}</em></a></li>`).join('')}
+    </ul>
   </div>
 </section>
 <section class="section">
@@ -378,6 +412,48 @@ ${lightboxShell()}`,
 ${ctaBand()}`,
   });
 
+  // ---------- Forage solaire / pompe de surface solaire (axe SEO prioritaire) ----------
+  const ldBoth = (crumb, faqItems) => JSON.stringify([JSON.parse(crumbLd([crumb])), JSON.parse(faqPageJsonLd(faqItems))]);
+  add('forage-solaire.html', {
+    active: 'forage',
+    image: 'thiambene-3',
+    title: t('Forage solaire au Sénégal : pompe, panneaux, installation', 'Solar borehole in Senegal: pump, panels, installation'),
+    description: t(
+      "Forage solaire au Sénégal : SOLARIG étudie, fournit et installe pompe immergée, panneaux, contrôleur, câbles et colonnes PVC. Forage 100 % solaire à Thiabénne Samb, pompage à Afrite Agro. Devis gratuit à Dakar, Thiès, Tivaouane.",
+      'Solar borehole in Senegal: SOLARIG studies, supplies and installs the submersible pump, panels, controller, cables and PVC pipes. 100% solar borehole in Thiabénne Samb, pumping at Afrite Agro. Free quote in Dakar, Thiès, Tivaouane.'
+    ),
+    ld: ldBoth([t('Forage solaire', 'Solar borehole'), 'forage-solaire.html'], forageFaq()),
+    body: `${forageBody({ pageHero })}\n${ctaBand()}`,
+  });
+  add('pompe-de-surface-solaire.html', {
+    active: 'forage',
+    image: 'prod-pompe-surface',
+    title: t('Pompe de surface solaire au Sénégal : prix, installation', 'Solar surface pump in Senegal: price, installation'),
+    description: t(
+      "Pompe de surface solaire au Sénégal : irrigation, bassins, transfert d'eau. SOLARIG fournit et installe la pompe et le champ solaire (référence 22 kW à Keur Momar Sarr). Demandez le prix par WhatsApp.",
+      'Solar surface pump in Senegal: irrigation, basins, water transfer. SOLARIG supplies and installs the pump and solar array (22 kW reference in Keur Momar Sarr). Ask for the price on WhatsApp.'
+    ),
+    ld: ldBoth([t('Pompe de surface solaire', 'Solar surface pump'), 'pompe-de-surface-solaire.html'], surfaceFaq()),
+    body: `${surfaceBody({ pageHero })}\n${ctaBand()}`,
+  });
+
+  // ---------- Pages SEO par gamme (chauffe-eau, froid, éclairage, climatisation, pompe immergée) ----------
+  seoPages().forEach((c) => {
+    add(c.file, {
+      active: 'catalogue',
+      image: c.image,
+      title: c.title,
+      description: c.description,
+      ld: ldBoth([c.kickerText, c.file], c.faq),
+      body: `${seoBody(c, { pageHero })}\n${ctaBand()}`,
+    });
+  });
+
+  // ---------- Pages « zone d'intervention » : référencées (sitemap, llms.txt) mais NON liées depuis le site ----------
+  zonePages(lang).forEach((p) => {
+    add(p.file, { active: '', image: p.image, title: p.title, description: p.description, ld: zoneLd(p), body: zoneBody(p, { pageHero }) });
+  });
+
   // ---------- Pages villes ----------
   cities.forEach((c) => {
     add(`${c.slug}.html`, {
@@ -513,8 +589,9 @@ console.log(`${total} pages générées (français dans public/, anglais dans pu
 // ==========================================================================
 setLang('fr');
 const today = new Date().toISOString().slice(0, 10);
-const serviceFiles = services.map((s) => `${s.slug}.html`);
-const priority = (f) => f === 'index.html' ? '1.0' : f === 'blog.html' ? '0.8' : serviceFiles.includes(f) || f === 'catalogue.html' ? '0.9' : f.startsWith('projet-') || f === 'realisations.html' || f === 'dakar.html' || f === 'thies.html' || f === 'tivaouane.html' ? '0.8' : /404|mentions-legales/.test(f) ? '0.3' : '0.6';
+const serviceFiles = [...services.map((s) => `${s.slug}.html`), 'forage-solaire.html', 'pompe-de-surface-solaire.html', 'pompe-immergee-solaire.html', 'vanne-connectee-irrigation.html', 'camera-solaire-surveillance.html', 'chauffe-eau-solaire.html', 'frigo-congelateur-solaire.html', 'eclairage-solaire.html', 'climatiseur-solaire.html'];
+const isZone = (f) => f.startsWith('forage-pompage-solaire-');
+const priority = (f) => isZone(f) ? '0.5' : f === 'index.html' ? '1.0' : f === 'blog.html' ? '0.8' : serviceFiles.includes(f) || f === 'catalogue.html' ? '0.9' : f.startsWith('projet-') || f === 'realisations.html' || f === 'dakar.html' || f === 'thies.html' || f === 'tivaouane.html' ? '0.8' : /404|mentions-legales/.test(f) ? '0.3' : '0.6';
 const changefreq = (f) => f === 'index.html' || f === 'catalogue.html' || f === 'blog.html' ? 'weekly' : f === 'mentions-legales.html' ? 'yearly' : 'monthly';
 const urlEntries = allPages.fr
   .filter((f) => f !== '404.html' && !f.startsWith('blog-'))
@@ -575,7 +652,11 @@ ${services.map((s) => `- **${s.title}** : ${s.short} ${company.url}/${s.slug}.ht
 
 ${products.map(prodLine).join('\n')}
 
-Autres gammes disponibles sur demande : pompes DC, AC, électriques avec variateur, pompes de surface, pompes de piscine.
+Autres gammes disponibles sur demande : pompes DC, AC, électriques avec variateur, pompes de piscine, lampadaires solaires.
+
+## Zones d'intervention : forage et pompage solaire par ville
+
+${zonePages('fr').map((p) => `- [${p.z.city} (${p.z.region})](${company.url}/${p.file})`).join('\n')}
 
 ## Réalisations
 
@@ -597,6 +678,9 @@ ${blogFr.map((a) => `- [${a.title}](${company.url}/blog-${a.slug}.html) — ${a.
 - [Pompage solaire et outil de pré-dimensionnement](${company.url}/pompage-solaire.html#simulateur)
 - [Réalisations](${company.url}/realisations.html)
 - [Blog](${company.url}/blog.html)
+- [Forage solaire](${company.url}/forage-solaire.html) · [Pompe de surface solaire](${company.url}/pompe-de-surface-solaire.html) · [Pompe immergée solaire](${company.url}/pompe-immergee-solaire.html)
+- [Vanne connectée](${company.url}/vanne-connectee-irrigation.html) · [Caméra solaire](${company.url}/camera-solaire-surveillance.html)
+- [Chauffe-eau solaire](${company.url}/chauffe-eau-solaire.html) · [Frigo et congélateur solaires](${company.url}/frigo-congelateur-solaire.html) · [Éclairage solaire](${company.url}/eclairage-solaire.html) · [Climatiseur solaire](${company.url}/climatiseur-solaire.html)
 - [FAQ](${company.url}/faq.html)
 - [Agence de Dakar](${company.url}/dakar.html) · [Agence de Thiès](${company.url}/thies.html) · [Agence de Tivaouane](${company.url}/tivaouane.html)
 - [Contact et devis](${company.url}/contact.html)
@@ -607,4 +691,39 @@ ${blogFr.map((a) => `- [${a.title}](${company.url}/blog-${a.slug}.html) — ${a.
 Pour un devis ou un prix : WhatsApp ${company.phone}, e-mail ${company.email}, ou ${company.url}/contact.html.
 `;
 writeFileSync(new URL('./public/llms.txt', import.meta.url), llms);
+// llms-full.txt : version détaillée pour les assistants IA (faits d'entreprise, gammes, zones, questions fréquentes)
+const strip = (h) => String(h).replace(/<[^>]+>/g, '');
+const llmsFull = `# SOLARIG Technology — informations complètes (forage solaire, pompage solaire, énergie solaire au Sénégal)
+
+SOLARIG Technology est un importateur, fournisseur et installateur de solutions solaires au Sénégal, spécialiste du forage solaire et du pompage solaire. Agences : ${company.agencies.map((a) => a.full).join(' ; ')}. Contact : ${company.phone} (WhatsApp) · ${company.phone2} · ${company.email}. RCCM ${company.rccm} · NINEA ${company.ninea}. Site : ${company.url}
+
+## Ce que fait SOLARIG
+
+${services.map((s) => `- ${s.title} : ${s.short} (${company.url}/${s.slug}.html)`).join('\n')}
+- Forage solaire : ${company.url}/forage-solaire.html
+- Pompe de surface solaire : ${company.url}/pompe-de-surface-solaire.html
+- Pompe immergée solaire : ${company.url}/pompe-immergee-solaire.html
+- Chauffe-eau solaire : ${company.url}/chauffe-eau-solaire.html
+- Frigo et congélateur solaires : ${company.url}/frigo-congelateur-solaire.html
+- Climatiseur solaire : ${company.url}/climatiseur-solaire.html
+- Éclairage solaire : ${company.url}/eclairage-solaire.html
+- Vanne connectée pour irrigation : ${company.url}/vanne-connectee-irrigation.html
+- Caméra de surveillance solaire : ${company.url}/camera-solaire-surveillance.html
+
+## Catalogue
+
+${products.map(prodLine).join('\n')}
+
+## Zones d'intervention
+
+SOLARIG intervient dans tout le Sénégal depuis ses agences de Dakar, Thiès et Tivaouane ; le matériel est livré sur site.
+
+${zonePages('fr').map((p) => `- ${p.z.city} (${p.z.region}) : ${p.z.ctx[0]} ${company.url}/${p.file}`).join('\n')}
+
+## Questions fréquentes
+
+${faq.flatMap((g) => g.items).map(([q, a]) => `**${q}**\n${strip(a)}`).join('\n\n')}
+`;
+writeFileSync(new URL('./public/llms-full.txt', import.meta.url), llmsFull);
+
 console.log(`sitemap (${urlEntries.length} URL) + robots.txt + llms.txt écrits`);

@@ -20,6 +20,24 @@ Redirect 301 /en/projet-forage-solaire-thiambene-sambou.html /en/projet-forage-s
 Redirect 301 /en/projet-pompage-solaire-afriagro.html /en/projet-pompage-solaire-afrite-agro.html
 </IfModule>
 
+# Anciennes adresses du site WordPress (encore indexées par Google) -> pages équivalentes du nouveau site
+<IfModule mod_alias.c>
+RedirectMatch 301 ^/product/pompe-de-surface-solaire/?$ /pompe-de-surface-solaire.html
+RedirectMatch 301 ^/product/forage-deau/?$ /forage-solaire.html
+RedirectMatch 301 ^/product/variateur-solaire/?$ /catalogue.html#variateur-solaire
+RedirectMatch 301 ^/(product|product-category)/(frigo-solaire|congelateur-solaire|refrigerateur-solaire)/?$ /frigo-congelateur-solaire.html
+RedirectMatch 301 ^/(product|product-category)/climatiseur-solaire/?$ /climatiseur-solaire.html
+RedirectMatch 301 ^/(product|product-category)/(lampadaire-solaire|projecteur-solaire|eclairage-solaire)/?$ /eclairage-solaire.html
+RedirectMatch 301 ^/product/chauffe-eau-solaire/?$ /chauffe-eau-solaire.html
+RedirectMatch 301 ^/(product|product-category|shop|work-process)(/.*)?$ /catalogue.html
+RedirectMatch 301 ^/(service|solutions-residentielles)/?$ /installation-solaire.html
+RedirectMatch 301 ^/(about|team)/?$ /a-propos.html
+RedirectMatch 301 ^/project/?$ /realisations.html
+RedirectMatch 301 ^/contact/?$ /contact.html
+RedirectMatch 301 ^/blog/?$ /blog.html
+RedirectMatch 301 ^/(home-4|elementor-[0-9]+|tag/.*)/?$ /
+</IfModule>
+
 <IfModule mod_mime.c>
 AddType image/webp .webp
 AddType font/woff2 .woff2

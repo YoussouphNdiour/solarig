@@ -53,11 +53,11 @@ export function homeHero() {
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="pill">${icon('sun')} ${t('Importateur · Installateur · Pompage solaire', 'Importer · Installer · Solar pumping')}</p>
+      <p class="pill">${icon('sun')} ${t('Forage solaire · Pompage solaire · Installation', 'Solar borehole · Solar pumping · Installation')}</p>
       <h1>${t('Énergisez le Sénégal <em>avec le solaire.</em>', 'Power Senegal <em>with solar.</em>')}</h1>
       <p class="hero-lead">${t(
-        "SOLARIG importe, fournit et installe : pompes solaires, panneaux, câbles et colonnes pour vos forages, vos fermes, vos maisons et vos entreprises. Du stock à la mise en eau, un seul interlocuteur.",
-        'SOLARIG imports, supplies and installs: solar pumps, panels, cables and pipes for your boreholes, farms, homes and businesses. From stock to first water, a single contact.'
+        "Spécialiste du forage et du pompage solaire : SOLARIG importe, fournit et installe pompes, panneaux, câbles et colonnes pour vos forages, vos fermes, vos maisons et vos entreprises. Du stock à la mise en eau, un seul interlocuteur.",
+        'Specialist in solar borehole and pumping systems: SOLARIG imports, supplies and installs pumps, panels, cables and pipes for your boreholes, farms, homes and businesses. From stock to first water, a single contact.'
       )}</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="contact.html#devis">${t('Demander un devis', 'Request a quote')} ${icon('arrow')}</a>
@@ -128,8 +128,8 @@ export function productCard(p) {
   const fam = (productFamilies.find(([k]) => k === p.family) || [])[1];
   return `<article class="prod" id="${p.slug}" data-family="${p.family}">
   <div class="prod-plate ${p.fit}">
-    ${picture(p.image, p.name, { cls: `prod-img ${p.fit}`, sizes: p.fit === 'contain' ? '(min-width: 900px) 240px, 45vw' : '(min-width: 900px) 380px, 90vw' })}
-    <span class="prod-badge">${esc(p.badge)}</span>
+    ${p.image ? picture(p.image, p.name, { cls: `prod-img ${p.fit}`, sizes: p.fit === 'contain' ? '(min-width: 900px) 240px, 45vw' : '(min-width: 900px) 380px, 90vw' }) : `<span class="prod-glyph" aria-hidden="true">${icon(p.icon || 'box')}</span>`}
+    <span class="prod-badge">${esc(p.badge)}</span>${p.illustration ? `<span class="prod-illus">${t("Image d'illustration", 'Illustrative image')}</span>` : ''}
   </div>
   <div class="prod-body">
     <p class="prod-fam">${esc(fam)}</p>
@@ -153,7 +153,7 @@ export function productDialog(p) {
   return `<dialog class="prod-dialog" id="dlg-${p.slug}" aria-labelledby="dlg-${p.slug}-t">
   <form method="dialog" class="dlg-close"><button aria-label="${t('Fermer', 'Close')}">${icon('close')}</button></form>
   <div class="dlg-in">
-    <div class="dlg-media ${p.fit}">${picture(p.image, p.name, { cls: p.fit, sizes: '420px' })}</div>
+    <div class="dlg-media ${p.fit}">${p.image ? picture(p.image, p.name, { cls: p.fit, sizes: '420px' }) : `<span class="prod-glyph" aria-hidden="true">${icon(p.icon || 'box')}</span>`}</div>
     <div class="dlg-body">
       <span class="prod-badge static">${esc(p.badge)}</span>
       <h3 id="dlg-${p.slug}-t">${esc(nb(p.name))}</h3>
@@ -171,7 +171,7 @@ export function productDialog(p) {
 </dialog>`;
 }
 
-export function compareTable() {
+export function compareTable({ href = '' } = {}) {
   const pumps = [
     ['pompe-hybride-1500', 'AC/DC', '1 500 W', 16, '70 m', t('3 pouces', '3 in')],
     ['pompe-hybride-22kw', 'AC/DC', '22 kW', 110, '130 m', '4″'],
@@ -187,7 +187,7 @@ export function compareTable() {
     <tbody>${pumps
       .map(([slug, ac, pw, q, h, out]) => {
         const p = products.find((x) => x.slug === slug);
-        return `<tr><th scope="row"><a href="#${slug}">${esc(nb(p.name))}</a></th><td>${ac}</td><td>${nb(pw)}</td><td>${fmt(q)} m³/h</td><td>${nb(h)}</td><td>${out}</td></tr>`;
+        return `<tr><th scope="row"><a href="${href}#${slug}">${esc(nb(p.name))}</a></th><td>${ac}</td><td>${nb(pw)}</td><td>${fmt(q)} m³/h</td><td>${nb(h)}</td><td>${out}</td></tr>`;
       })
       .join('')}</tbody>
   </table></div>`;

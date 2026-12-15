@@ -23,16 +23,49 @@ RCCM : SN.THS.2017.A.1729 · NINEA : 006360622
 - **Pompe solaire DC 3 000 W** : Modèle 4PPSS28-55-385-3000 ; Tension 385 V ; Sortie (outlet) 2″ ; Hauteur max 55 m ; Puissance 3 000 W ; Courant 8 A ; Débit max 28 m³/h. Pompe solaire DC haute performance, puissance maximale 3 000 W.
 - **Pompe immergée pour forage 6SP46/7** : Modèle 6SP46/7 ; Tension / fréquence 380 V / 50 Hz ; Puissance 15 HP (11 kW) ; Vitesse de rotation 2 850 tr/min ; Débit 600 – 800 – 1 000 L/min ; Hauteur manométrique totale 70 – 56 – 39 m ; Diamètre de sortie 4″. Performance, fiabilité, durabilité : 11 kW pour les forages à fort débit.
 - **Pompe immergée pour forage 4SD12/32** : Modèle 4SD12/32 ; Puissance 10 HP (7,5 kW) ; Vitesse de rotation 2 850 tr/min ; Débit nominal 120 – 240 L/min ; Hauteur manométrique totale 90 – 160 m ; Raccordement Sortie 3 pouces ; Diamètre de la pompe 4″ (100 mm). Conçue pour les forages profonds : irrigation, eau potable, châteaux d'eau, élevage.
+- **Pompe de surface** : Type Pompe de surface à moteur électrique ; Alimentation Champ solaire ; Référence installée 22 kW à Keur Momar Sarr (54 panneaux de 690 W) ; Puissances et débits Disponibles sur demande. Pompe posée en surface pour l'irrigation, les bassins et le transfert d'eau, alimentée par un champ solaire.
 - **Pompe solaire piscine 1 500 W** : Puissance 1 500 W ; Type Pompe piscine hybride AC/DC ; Débit max 25,0 m³/h ; Hauteur max 14 m ; Courant 8 A ; Diamètre 50 mm (2″) ; Sortie 220-240 V / 50 Hz. Idéale pour la circulation et la filtration de l'eau de piscine et de bassin.
 - **Câbles submersibles** : Durabilité Haute, pour conditions extrêmes ; Étanchéité Fiable en milieu humide ; Conductivité Haute, transmission efficace ; Souplesse Souple et résistant, pose facile ; Sections Disponibles sur demande. Conçus pour la performance maximale dans les conditions souterraines les plus dures.
 - **Colonnes PVC filetées** : Résistance Haute pression et conditions difficiles ; Corrosion Résistante, longue durée en milieux agressifs ; Filetage De précision, assemblage étanche ; Jonctions Fiables pour des forages plus profonds ; Diamètres Disponibles sur demande. Précision, résistance, fiabilité : pour chaque goutte qui compte.
 - **Panneaux solaires bifaciaux** : Technologie Bifaciale : production recto et verso ; Puissance Élevée, pour plus d'énergie et d'économies ; Fiabilité Résistance aux conditions climatiques extrêmes ; Applications Résidentiel, agricole, industriel, grands projets ; Références et puissances Disponibles sur demande. Plus de puissance, plus de performance : production d'énergie recto et verso.
 - **Onduleurs hybrides et batteries** : Onduleurs Hybrides, selon votre consommation ; Batteries Stockage dimensionné à vos besoins ; Références et marques Disponibles sur demande. Onduleurs, batteries et protections posés dans un local technique propre.
+- **Chauffe-eau solaire SOLARIG** : Capacités 100, 150, 200, 300 L ; Technologie Tubes sous vide ; Type Hybride ; Marque SOLARIG Solar water heater ; Disponibilité En stock. Eau chaude gratuite grâce au soleil : tubes sous vide et ballon isolé, en 100, 150, 200 et 300 litres.
+- **Projecteurs et lampadaires solaires** : Projecteurs De 20 W à 800 W ; Alimentation Panneau solaire dédié ; Indice de protection IP67 (modèle 300 W) ; Marque SOLARIG Technology ; Lampadaires Disponibles sur demande. Éclairage autonome avec panneau solaire dédié : projecteurs de 20 à 800 W, lampadaires sur demande.
+- **Disjoncteur PV DC 125 A** : Modèle SOLM1PV-125 (PV DC MCCB) ; Calibre (In) 125 A ; Tension (Ue) 1 000 V DC ; Pouvoir de coupure (Icu) 20 kA ; Tension de tenue aux chocs (Uimp) 8 kV ; Norme IEC 60947-2. Disjoncteur boîtier moulé pour champs photovoltaïques en courant continu.
+- **Inverseur automatique 63 A 2P** : Modèle FHM3-80AE/2P ; Calibre (In) 63 A ; Tension (Ue) 230 V AC ; Fréquence 50 / 60 Hz ; Modes Automatique et manuel ; Norme IEC 60947-6-1. Bascule automatiquement entre deux sources, par exemple réseau et onduleur ou groupe.
+- **Disjoncteur modulaire AC 63 A 2P** : Modèle DZ47-63 ; Courbe et calibre C63 ; Tension 400 V~ ; Pouvoir de coupure 6 kA ; Pôles 2P ; Norme IEC 60898-1. Disjoncteur modulaire pour la protection des circuits alternatifs, côté onduleur et tableau.
+- **Disjoncteur modulaire DC 2P** : Modèle DZ47-63DC ; Tension 1 000 V DC ; Pouvoir de coupure 6 kA ; Pôles 2P ; Norme IEC 60898-2 ; Calibres Jusqu'à 63 A, sur demande. Disjoncteur modulaire pour la protection des circuits en courant continu.
+- **Parafoudre photovoltaïque 2P** : Modèle SL-40-PV (Surge Protective Device) ; Tension maximale (Uc) 1 000 V DC ; Courant maximal (Imax) 40 kA ; Courant nominal (In) 20 kA ; Niveau de protection (Up) ≤ 4,0 kV ; Type / norme T2 · IEC 61643-31. Protège le champ solaire et l’onduleur contre les surtensions et les coups de foudre indirects.
+- **Réfrigérateur solaire** : Type Réfrigérateur alimenté par l’énergie solaire ; Alimentation Panneaux solaires, avec ou sans batterie selon le besoin ; Capacités et modèles Disponibles sur demande ; Installation Panneaux et protections dimensionnés par nos équipes. Conservez vos produits frais avec le soleil : un réfrigérateur alimenté par des panneaux solaires, utile en zone sans réseau ou pendant les coupures.
+- **Congélateur solaire** : Type Congélateur alimenté par l’énergie solaire ; Alimentation Panneaux solaires, avec ou sans batterie selon le besoin ; Capacités et modèles Disponibles sur demande ; Installation Panneaux et protections dimensionnés par nos équipes. Congelez et stockez poissons, viandes et boissons avec l'énergie du soleil : pour commerces, restaurants et exploitations.
+- **Climatiseur solaire** : Type Climatiseur associé à une installation solaire ; Alimentation Panneaux solaires, onduleur et, si besoin, stockage ; Puissances et modèles Disponibles sur demande ; Installation Étude de la consommation et pose par nos équipes. Climatisez avec le soleil : un climatiseur associé à un champ solaire dimensionné pour le faire fonctionner en journée.
+- **Variateur de pompage solaire** : Fonction Alimente une pompe AC depuis un champ solaire ; Suivi MPPT (point de puissance maximale) ; Associé à Pompes immergées et de surface ; Puissances et références Disponibles sur demande, selon la pompe. Le variateur (onduleur de pompage) fait fonctionner une pompe AC directement sur les panneaux solaires, avec suivi du point de puissance maximale.
+- **Vanne d'irrigation connectée** : Type Électrovanne d’irrigation pilotée à distance ; Commande Depuis un téléphone, selon la couverture réseau ; Alimentation Possible par panneau solaire et batterie ; Diamètres et modèles Disponibles sur demande. Ouvrez et fermez vos parcelles depuis votre téléphone : une électrovanne pilotée à distance pour irriguer sans se déplacer.
+- **Caméra de surveillance solaire** : Type Caméra de surveillance extérieure autonome ; Alimentation Panneau solaire et batterie ; Connexion Selon le modèle et la couverture réseau ; Modèles Disponibles sur demande. Surveillez forages, stocks et exploitations sans réseau électrique : une caméra alimentée par son propre panneau solaire.
 
-Autres gammes disponibles sur demande : pompes DC, AC, électriques avec variateur, pompes de surface, pompes de piscine.
+Autres gammes disponibles sur demande : pompes DC, AC, électriques avec variateur, pompes de piscine, lampadaires solaires.
+
+## Zones d'intervention : forage et pompage solaire par ville
+
+- [Touba (Diourbel)](https://www.solarig.sn/forage-pompage-solaire-touba.html)
+- [Kaolack (Kaolack)](https://www.solarig.sn/forage-pompage-solaire-kaolack.html)
+- [Mbour (Thiès)](https://www.solarig.sn/forage-pompage-solaire-mbour.html)
+- [Saint-Louis (Saint-Louis)](https://www.solarig.sn/forage-pompage-solaire-saint-louis.html)
+- [Richard-Toll (Saint-Louis)](https://www.solarig.sn/forage-pompage-solaire-richard-toll.html)
+- [Ziguinchor (Ziguinchor)](https://www.solarig.sn/forage-pompage-solaire-ziguinchor.html)
+- [Kolda (Kolda)](https://www.solarig.sn/forage-pompage-solaire-kolda.html)
+- [Tambacounda (Tambacounda)](https://www.solarig.sn/forage-pompage-solaire-tambacounda.html)
+- [Kédougou (Kédougou)](https://www.solarig.sn/forage-pompage-solaire-kedougou.html)
+- [Matam (Matam)](https://www.solarig.sn/forage-pompage-solaire-matam.html)
+- [Louga (Louga)](https://www.solarig.sn/forage-pompage-solaire-louga.html)
+- [Diourbel (Diourbel)](https://www.solarig.sn/forage-pompage-solaire-diourbel.html)
+- [Fatick (Fatick)](https://www.solarig.sn/forage-pompage-solaire-fatick.html)
+- [Rufisque (Dakar)](https://www.solarig.sn/forage-pompage-solaire-rufisque.html)
 
 ## Réalisations
 
+- **Installation solaire hybride à la cité ouvrière, Thiès** (Cité ouvrière, Thiès) : 16 panneaux de 700 W (11,2 kWc), un onduleur de 6 kW, deux batteries de 10 kWh et un coffret de protection avec inverseur. https://www.solarig.sn/projet-installation-solaire-cite-ouvriere-thies.html
+- **Installation d’un chauffe-eau solaire de 300 L à Dakar** (Dakar) : Un chauffe-eau solaire SOLARIG de 300 litres posé sur une toiture-terrasse à Dakar. https://www.solarig.sn/projet-installation-chauffe-eau-solaire-dakar.html
 - **Forage 100 % solaire à Thiabénne Samb** (Thiabénne Samb, vers Pékesse) : Un forage alimenté à 100 % par le soleil : 48 panneaux de 580 W (27,84 kWc), pompe hybride de 13 kW avec son contrôleur, supports et coffret de protection. https://www.solarig.sn/projet-forage-solaire-thiabenne-samb.html
 - **Pompage solaire Afrite Agro** (Sénégal) : Champ solaire au sol et pompage solaire installés pour Afrite Agro : structures, panneaux, raccordement et essais de débit à la sortie du forage. https://www.solarig.sn/projet-pompage-solaire-afrite-agro.html
 - **Centrales solaires des agences CBAO** (Kédougou · Javelier · Kidira) : Trois centrales solaires hybrides avec injection pour des agences CBAO : de 35 à 40 kWc, avec onduleur hybride, onduleur d'injection de 30 kW et deux batteries lithium de 10 kWh. https://www.solarig.sn/projet-centrales-solaires-agences-cbao.html
@@ -62,6 +95,9 @@ Partenaires et institutions : Senelec, ANER, ISEP Thiès, Eranove, Felicity Sola
 - [Pompage solaire et outil de pré-dimensionnement](https://www.solarig.sn/pompage-solaire.html#simulateur)
 - [Réalisations](https://www.solarig.sn/realisations.html)
 - [Blog](https://www.solarig.sn/blog.html)
+- [Forage solaire](https://www.solarig.sn/forage-solaire.html) · [Pompe de surface solaire](https://www.solarig.sn/pompe-de-surface-solaire.html) · [Pompe immergée solaire](https://www.solarig.sn/pompe-immergee-solaire.html)
+- [Vanne connectée](https://www.solarig.sn/vanne-connectee-irrigation.html) · [Caméra solaire](https://www.solarig.sn/camera-solaire-surveillance.html)
+- [Chauffe-eau solaire](https://www.solarig.sn/chauffe-eau-solaire.html) · [Frigo et congélateur solaires](https://www.solarig.sn/frigo-congelateur-solaire.html) · [Éclairage solaire](https://www.solarig.sn/eclairage-solaire.html) · [Climatiseur solaire](https://www.solarig.sn/climatiseur-solaire.html)
 - [FAQ](https://www.solarig.sn/faq.html)
 - [Agence de Dakar](https://www.solarig.sn/dakar.html) · [Agence de Thiès](https://www.solarig.sn/thies.html) · [Agence de Tivaouane](https://www.solarig.sn/tivaouane.html)
 - [Contact et devis](https://www.solarig.sn/contact.html)

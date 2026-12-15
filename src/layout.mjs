@@ -30,6 +30,8 @@ export const waLink = (text = t('Bonjour SOLARIG, je souhaite un devis.', 'Hello
 const paths = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   drop: '<path d="M12 2.7c3.6 4.3 6 7.6 6 10.8a6 6 0 0 1-12 0c0-3.2 2.4-6.5 6-10.8z"/>',
+  snow: '<path d="M12 2v20M4.2 7l15.6 10M4.2 17 19.8 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2M3.5 10.5l3.3.6.6-3.3M20.5 13.5l-3.3-.6-.6 3.3M3.5 13.5l3.3-.6.6 3.3M20.5 10.5l-3.3.6-.6-3.3"/>',
+  wind: '<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/>',
   box: '<path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
   chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
   wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
@@ -67,6 +69,7 @@ const nav = () => [
     key: 'services',
     children: services.map((s) => ({ label: s.title, href: `${s.slug}.html`, icon: s.icon, desc: s.short })),
   },
+  { label: t('Forage solaire', 'Solar borehole'), href: 'forage-solaire.html', key: 'forage' },
   { label: t('Catalogue', 'Catalogue'), href: 'catalogue.html', key: 'catalogue' },
   { label: t('Réalisations', 'Projects'), href: 'realisations.html', key: 'projects' },
   { label: t('À propos', 'About'), href: 'a-propos.html', key: 'about' },
@@ -117,7 +120,7 @@ function header(active, file, alt) {
 }
 
 function footer() {
-  const solLinks = services.map((s) => `<li><a href="${s.slug}.html">${esc(s.title)}</a></li>`).join('');
+  const solLinks = services.map((s) => `<li><a href="${s.slug}.html">${esc(s.title)}</a></li>`).concat(`<li><a href="forage-solaire.html">${t('Forage solaire', 'Solar borehole')}</a></li>`, `<li><a href="pompe-de-surface-solaire.html">${t('Pompe de surface solaire', 'Solar surface pump')}</a></li>`, `<li><a href="pompe-immergee-solaire.html">${t('Pompe immergée solaire', 'Submersible solar pump')}</a></li>`, `<li><a href="chauffe-eau-solaire.html">${t('Chauffe-eau solaire', 'Solar water heater')}</a></li>`, `<li><a href="frigo-congelateur-solaire.html">${t('Frigo et congélateur solaires', 'Solar fridge and freezer')}</a></li>`, `<li><a href="climatiseur-solaire.html">${t('Climatiseur solaire', 'Solar air conditioner')}</a></li>`, `<li><a href="eclairage-solaire.html">${t('Éclairage solaire', 'Solar lighting')}</a></li>`, `<li><a href="vanne-connectee-irrigation.html">${t('Vanne connectée', 'Connected valve')}</a></li>`, `<li><a href="camera-solaire-surveillance.html">${t('Caméra solaire', 'Solar camera')}</a></li>`).join('');
   const catLinks = productFamilies.map(([k, l]) => `<li><a href="catalogue.html#${k}">${esc(l)}</a></li>`).join('');
   const agencies = company.agencies
     .map((a) => `<li>${icon('pin')}<span><strong>${a.city}</strong>${a.address ? `<br>${esc(a.address)}` : ''}</span></li>`)
@@ -244,7 +247,7 @@ export function catalogueJsonLd() {
         '@type': 'Product',
         name: p.name,
         description: p.pitch,
-        image: `${company.url}/assets/img/${p.image}.webp`,
+        ...(p.image ? { image: `${company.url}/assets/img/${p.image}.webp` } : {}),
         brand: { '@type': 'Brand', name: 'SOLARIG' },
         category: (productFamilies.find(([k]) => k === p.family) || [])[1],
         url: `${prefix}/catalogue.html#${p.slug}`,

@@ -255,6 +255,58 @@
 ]
 }
 },
+"chauffe-eau-ballons-stock": {
+"w": 1000,
+"h": 750,
+"dir": "img",
+"v": [
+320,
+480,
+640,
+800
+]
+},
+"chauffe-eau-entrepot": {
+"w": 810,
+"h": 1080,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"chauffe-eau-installation": {
+"w": 749,
+"h": 1080,
+"dir": "img",
+"v": [
+320,
+480
+]
+},
+"cite-ouvriere-thies-1": {
+"w": 960,
+"h": 1280,
+"dir": "img",
+"v": [
+320,
+480,
+640,
+800
+]
+},
+"cite-ouvriere-thies-2": {
+"w": 960,
+"h": 1280,
+"dir": "img",
+"v": [
+320,
+480,
+640,
+800
+]
+},
 "colonnes-pvc-reel": {
 "w": 660,
 "h": 1080,
@@ -396,6 +448,14 @@
 "h": 656,
 "dir": "img"
 },
+"poster-chauffe-eau-installation": {
+"w": 464,
+"h": 832,
+"dir": "img",
+"v": [
+320
+]
+},
 "poster-thiambene-champ-solaire": {
 "w": 720,
 "h": 1280,
@@ -413,12 +473,102 @@
 320
 ]
 },
+"prod-camera-solaire": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-chauffe-eau-ballon": {
+"w": 810,
+"h": 1080,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-climatiseur-solaire": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
 "prod-colonnes": {
 "w": 534,
 "h": 448,
 "dir": "img",
 "v": [
 320
+]
+},
+"prod-congelateur-solaire": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-disjoncteur-pv-125": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-frigo-solaire": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-inverseur-auto-63": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-modulaire-ac-63": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-modulaire-dc-63": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
 ]
 },
 "prod-panneaux": {
@@ -430,6 +580,16 @@
 480,
 640,
 800
+]
+},
+"prod-parafoudre-pv": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
 ]
 },
 "prod-pompe-dc-3000": {
@@ -468,6 +628,46 @@
 "v": [
 320,
 480
+]
+},
+"prod-pompe-surface": {
+"w": 890,
+"h": 1080,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-projecteur-solaire": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-vanne-connectee": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
+]
+},
+"prod-variateur-solaire": {
+"w": 900,
+"h": 900,
+"dir": "img",
+"v": [
+320,
+480,
+640
 ]
 },
 "technicien-local": {
@@ -735,6 +935,17 @@
 320,
 480,
 640
+]
+},
+"fiche-chauffe-eau": {
+"w": 1170,
+"h": 1280,
+"dir": "fiches",
+"v": [
+320,
+480,
+640,
+800
 ]
 },
 "fiche-colonnes-pvc": {
